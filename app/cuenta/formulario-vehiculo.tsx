@@ -31,17 +31,17 @@ export function FormularioVehiculo({ accion, valores }: { accion: Accion; valore
       </div>
       <div className="grid gap-3 sm:grid-cols-2">
         <label className="block">
-          <span className="text-sm">Placa</span>
+          <span className="etiqueta mb-0">Placa</span>
           <input name="placa" required defaultValue={valores?.placa} autoCapitalize="characters" className={`${estiloInput} uppercase`} />
         </label>
         {origen === "extranjera" && (
           <label className="block">
-            <span className="text-sm">País</span>
+            <span className="etiqueta mb-0">País</span>
             <input name="pais" required defaultValue={valores?.pais ?? ""} className={estiloInput} />
           </label>
         )}
         <label className="block">
-          <span className="text-sm">Tamaño</span>
+          <span className="etiqueta mb-0">Tamaño</span>
           <select name="tamano" defaultValue={valores?.tamano ?? "sedan"} className={estiloInput}>
             {TAMANOS.map(([v, t]) => (
               <option key={v} value={v}>
@@ -51,7 +51,7 @@ export function FormularioVehiculo({ accion, valores }: { accion: Accion; valore
           </select>
         </label>
         <label className="block">
-          <span className="text-sm">Descripción (opcional)</span>
+          <span className="etiqueta mb-0">Descripción (opcional)</span>
           <input name="descripcion" maxLength={80} placeholder="Marca, modelo, color" defaultValue={valores?.descripcion ?? ""} className={estiloInput} />
         </label>
       </div>

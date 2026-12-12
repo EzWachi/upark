@@ -1,0 +1,62 @@
+[
+  {
+    "nombre": "01-inicio",
+    "url": "/",
+    "hora": "12/12/26, 5:33:32 a. m."
+  },
+  {
+    "nombre": "02-login",
+    "url": "/login",
+    "hora": "12/12/26, 5:33:33 a. m."
+  },
+  {
+    "nombre": "03-admin",
+    "url": "/admin",
+    "hora": "12/12/26, 5:33:35 a. m."
+  },
+  {
+    "nombre": "04-invitaciones",
+    "url": "/admin/invitaciones",
+    "hora": "12/12/26, 5:33:36 a. m."
+  },
+  {
+    "nombre": "05-invitacion-detalle",
+    "url": "/admin/invitaciones/cmviz9cuh0003pget19np955q",
+    "hora": "12/12/26, 5:33:39 a. m."
+  },
+  {
+    "nombre": "06-guardas",
+    "url": "/admin/guardas",
+    "hora": "12/12/26, 5:33:41 a. m."
+  },
+  {
+    "nombre": "07-miembros",
+    "url": "/admin/miembros",
+    "hora": "12/12/26, 5:33:42 a. m."
+  },
+  {
+    "nombre": "08-parqueos",
+    "url": "/admin/parqueos",
+    "hora": "12/12/26, 5:33:43 a. m."
+  },
+  {
+    "nombre": "09-parqueo-detalle",
+    "url": "/admin/parqueos/cmvmx4v0g0000xgetkg8ocxfy",
+    "hora": "12/12/26, 5:33:45 a. m."
+  },
+  {
+    "nombre": "10-administradores",
+    "url": "/admin/administradores",
+    "hora": "12/12/26, 5:33:46 a. m."
+  },
+  {
+    "nombre": "11-guarda",
+    "url": "/admin",
+    "hora": "12/12/26, 5:33:48 a. m."
+  },
+  {
+    "nombre": "12-admin-movil",
+    "url": "/admin/invitaciones",
+    "hora": "12/12/26, 5:33:49 a. m."
+  }
+]

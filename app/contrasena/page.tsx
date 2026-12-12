@@ -25,9 +25,9 @@ async function Contenido({ searchParams }: { searchParams: PageProps<"/contrasen
 // CU-03 (recuperar contraseña) y primer acceso de guardas y administradores.
 export default function Contrasena(props: PageProps<"/contrasena">) {
   return (
-    <main className="mx-auto w-full max-w-md flex-1 px-4 py-12">
-      <h1 className="mb-6 text-2xl font-bold">Definir contraseña</h1>
-      <Suspense fallback={<p className="text-neutral-500">Revisando el enlace…</p>}>
+    <main className="tarjeta mx-auto my-auto w-[calc(100%-2rem)] max-w-md px-6 py-8 sm:px-8">
+      <h1 className="mb-6 text-2xl font-semibold tracking-tight">Definir contraseña</h1>
+      <Suspense fallback={<p className="text-suave">Revisando el enlace…</p>}>
         <Contenido searchParams={props.searchParams} />
       </Suspense>
     </main>

@@ -1,6 +1,6 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Area } from "@/components/area";
+import { Icono } from "@/components/iconos";
 import { db } from "@/lib/db";
 import { totalCupos } from "@/lib/reglas/zonas";
 import { cambiarEstadoParqueo, crearZona, editarParqueo, editarZona } from "../actions";
@@ -15,57 +15,73 @@ async function Detalle({ params }: { params: Promise<{ id: string }> }) {
     include: { zonas: { orderBy: { nombre: "asc" } } },
   });
   if (!parqueo) notFound();
+  const cupos = parqueo.zonas.filter((z) => z.activa).reduce((acc, z) => acc + totalCupos(z), 0);
 
   return (
-    <div className="space-y-10">
-      <Link href="/admin/parqueos" className="text-sm underline">
-        ← Parqueos
-      </Link>
-
-      <section className="space-y-4">
-        <div className="flex items-baseline justify-between gap-4">
-          <h2 className="text-xl font-semibold">{parqueo.nombre}</h2>
-          <span className={parqueo.activo ? "text-sm text-green-700 dark:text-green-500" : "text-sm text-neutral-500"}>
-            {parqueo.activo ? "Activo" : "Inactivo"}
-          </span>
+    <div className="space-y-8">
+      <section className="tarjeta">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-borde px-5 py-4">
+          <div className="flex items-center gap-3">
+            <h2 className="text-lg font-semibold">{parqueo.nombre}</h2>
+            <span className={`insignia ${parqueo.activo ? "insignia-ok" : ""}`}>{parqueo.activo ? "Activo" : "Inactivo"}</span>
+            <span className="num text-sm text-suave">
+              {parqueo.zonas.length} {parqueo.zonas.length === 1 ? "zona" : "zonas"} · {cupos} cupos
+            </span>
+          </div>
+          <BotonEstado
+            key={String(parqueo.activo)}
+            accion={cambiarEstadoParqueo.bind(null, parqueo.id, !parqueo.activo)}
+            activo={parqueo.activo}
+          />
         </div>
-        <FormularioParqueo
-          key={parqueo.nombre}
-          accion={editarParqueo.bind(null, parqueo.id)}
-          valores={{ nombre: parqueo.nombre, descripcion: parqueo.descripcion }}
-          boton="Guardar cambios"
-        />
-        <BotonEstado
-          key={String(parqueo.activo)}
-          accion={cambiarEstadoParqueo.bind(null, parqueo.id, !parqueo.activo)}
-          activo={parqueo.activo}
-        />
+        <div className="max-w-xl px-5 py-5">
+          <FormularioParqueo
+            key={parqueo.nombre}
+            accion={editarParqueo.bind(null, parqueo.id)}
+            valores={{ nombre: parqueo.nombre, descripcion: parqueo.descripcion }}
+            boton="Guardar cambios"
+          />
+        </div>
       </section>
 
-      <section className="space-y-4">
-        <h2 className="text-lg font-semibold">Zonas</h2>
-        {parqueo.zonas.length === 0 && <p className="text-neutral-500">Este parqueo todavía no tiene zonas.</p>}
-        {parqueo.zonas.map((z) => (
-          <details key={z.id} className="rounded-lg border border-neutral-200 p-4 dark:border-neutral-800">
-            <summary className="cursor-pointer">
-              <span className="font-medium">{z.nombre}</span>
-              <span className="text-sm text-neutral-500">
-                {" · "}
-                {totalCupos(z)} cupos · {z.tipos_permitidos.map((t) => NOMBRE_TIPO[t]).join(", ")}
-                {z.preferencial && " · preferencial"}
-                {z.reservable && " · reservable"}
-                {!z.activa && " · inactiva"}
-              </span>
-            </summary>
-            <div className="mt-4">
-              <FormularioZona accion={editarZona.bind(null, z.id)} valores={z} />
-            </div>
-          </details>
-        ))}
+      <section aria-labelledby="titulo-zonas">
+        <h2 id="titulo-zonas" className="mb-3 font-semibold">
+          Zonas
+        </h2>
+        {parqueo.zonas.length === 0 ? (
+          <p className="tarjeta px-5 py-6 text-sm text-suave">Este parqueo todavía no tiene zonas. Agrega la primera abajo.</p>
+        ) : (
+          <div className="tarjeta divide-y divide-borde overflow-hidden">
+            {parqueo.zonas.map((z) => (
+              <details key={z.id} className="group">
+                <summary className="flex cursor-pointer list-none items-center gap-4 px-5 py-3.5 transition-colors hover:bg-panel/60 [&::-webkit-details-marker]:hidden">
+                  <Icono nombre="flecha" className="size-4 shrink-0 text-tenue transition-transform duration-150 group-open:rotate-90" />
+                  <div className="min-w-0 flex-1">
+                    <p className="font-medium">{z.nombre}</p>
+                    <p className="truncate text-xs text-suave">{z.tipos_permitidos.map((t) => NOMBRE_TIPO[t]).join(", ")}</p>
+                  </div>
+                  <div className="hidden flex-wrap justify-end gap-1.5 sm:flex">
+                    {z.preferencial && <span className="insignia">Preferencial</span>}
+                    {z.reservable && <span className="insignia insignia-marca">Reservable</span>}
+                    {!z.activa && <span className="insignia insignia-peligro">Inactiva</span>}
+                  </div>
+                  <span className="num w-20 text-right text-sm">
+                    {totalCupos(z)} <span className="text-suave">cupos</span>
+                  </span>
+                </summary>
+                <div className="border-t border-borde bg-background/60 px-5 py-5 sm:pl-13">
+                  <FormularioZona accion={editarZona.bind(null, z.id)} valores={z} />
+                </div>
+              </details>
+            ))}
+          </div>
+        )}
       </section>
 
-      <section>
-        <h2 className="mb-3 text-lg font-semibold">Agregar zona</h2>
+      <section aria-labelledby="titulo-agregar" className="tarjeta p-5">
+        <h2 id="titulo-agregar" className="mb-4 font-semibold">
+          Agregar zona
+        </h2>
         <FormularioZona key={parqueo.zonas.length} accion={crearZona.bind(null, parqueo.id)} />
       </section>
     </div>
@@ -74,5 +90,9 @@ async function Detalle({ params }: { params: Promise<{ id: string }> }) {
 
 // CU-30 (editar, activar y desactivar) y CU-31 (zonas y cupos).
 export default function ParqueoDetalle({ params }: PageProps<"/admin/parqueos/[id]">) {
-  return <Area titulo="Parqueo" roles={["super_admin"]}>{() => <Detalle params={params} />}</Area>;
+  return (
+    <Area titulo="Parqueo" volver={{ href: "/admin/parqueos", texto: "Parqueos y zonas" }} roles={["super_admin"]}>
+      {() => <Detalle params={params} />}
+    </Area>
+  );
 }

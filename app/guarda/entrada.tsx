@@ -69,12 +69,12 @@ export function EntradaManual({ zonas }: { zonas: ZonaConCupos[] }) {
       </div>
       <div className="flex gap-3">
         <label className="block flex-1">
-          <span className="text-sm">Placa</span>
+          <span className="etiqueta mb-0">Placa</span>
           <input name="placa" required autoCapitalize="characters" autoComplete="off" className={`${estiloInput} uppercase`} />
         </label>
         {origen === "extranjera" && (
           <label className="block flex-1">
-            <span className="text-sm">País</span>
+            <span className="etiqueta mb-0">País</span>
             <input value={pais} onChange={(e) => setPais(e.target.value)} required className={estiloInput} />
           </label>
         )}
@@ -129,7 +129,7 @@ function PersonaYZona({
 
       {consulta.miembros.length > 0 && (
         <fieldset className="space-y-1">
-          <legend className="text-sm">¿Quién conduce?</legend>
+          <legend className="etiqueta">¿Quién conduce?</legend>
           {consulta.miembros.map((m) => (
             <label key={m.id} className="flex items-center gap-2 text-sm">
               <input type="radio" checked={usuarioId === m.id} onChange={() => setUsuarioId(m.id)} />
@@ -147,12 +147,12 @@ function PersonaYZona({
       {!miembro && (
         <div className="space-y-3">
           <label className="block">
-            <span className="text-sm">Nombre</span>
+            <span className="etiqueta mb-0">Nombre</span>
             <input name="nombre" required defaultValue={valor("nombre")} className={estiloInput} />
           </label>
           <div className="grid grid-cols-2 gap-3">
             <label className="block">
-              <span className="text-sm">Identificación</span>
+              <span className="etiqueta mb-0">Identificación</span>
               <select name="tipo_identificacion" defaultValue={valor("tipo_identificacion", "cedula")} className={estiloInput}>
                 {Object.entries(TIPO_IDENTIFICACION).map(([v, t]) => (
                   <option key={v} value={v}>
@@ -162,13 +162,13 @@ function PersonaYZona({
               </select>
             </label>
             <label className="block">
-              <span className="text-sm">Número</span>
+              <span className="etiqueta mb-0">Número</span>
               <input name="identificacion" required defaultValue={valor("identificacion")} className={estiloInput} />
             </label>
           </div>
           <div className="flex flex-wrap items-end gap-4">
             <label className="block">
-              <span className="text-sm">Tamaño</span>
+              <span className="etiqueta mb-0">Tamaño</span>
               <select
                 name="tamano"
                 value={tamano}
@@ -191,7 +191,7 @@ function PersonaYZona({
       )}
 
       <label className="block">
-        <span className="text-sm">Zona</span>
+        <span className="etiqueta mb-0">Zona</span>
         {/* key: al cambiar la persona o el tamaño, vuelve a la zona sugerida. */}
         <select key={`${usuarioId}-${tamanoEfectivo}-${preferencial}`} name="zona_id" defaultValue={sugerida ?? opciones[0]?.id} className={estiloInput}>
           {opciones.map((o) => (
@@ -202,7 +202,7 @@ function PersonaYZona({
           ))}
         </select>
         {!sugerida && (
-          <span className="text-sm text-amber-600">
+          <span className="text-sm text-aviso">
             No hay zona con cupo para esta persona. Si la dejas pasar, quedará en sobrecupo.
           </span>
         )}

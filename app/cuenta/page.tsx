@@ -10,11 +10,11 @@ import { eliminarVehiculo, editarVehiculo, agregarVehiculo, marcarPrincipal, reg
 import { FormularioVehiculo } from "./formulario-vehiculo";
 
 const TAMANO = { moto: "Moto", sedan: "Sedán", suv: "SUV", grande: "Grande" };
-const tarjeta = "rounded-lg border border-neutral-200 p-4 dark:border-neutral-800";
+const tarjeta = "tarjeta p-5";
 
 /** CU-05. */
 async function Tarjeta({ usuario, tieneVehiculos }: { usuario: usuarios; tieneVehiculos: boolean }) {
-  if (!usuario.token_tarjeta) return <p className="text-neutral-500">Tu tarjeta todavía no está lista.</p>;
+  if (!usuario.token_tarjeta) return <p className="text-suave">Tu tarjeta todavía no está lista.</p>;
   // SVG generado en el servidor a partir de un texto nuestro: seguro de insertar.
   const svg = await QRCode.toString(contenidoQr("M", usuario.token_tarjeta), { type: "svg", margin: 1, errorCorrectionLevel: "M" });
 
@@ -23,19 +23,19 @@ async function Tarjeta({ usuario, tieneVehiculos }: { usuario: usuarios; tieneVe
       <div className="mx-auto w-full max-w-64 rounded-lg bg-white p-3" dangerouslySetInnerHTML={{ __html: svg }} />
       <div>
         <p className="text-2xl font-bold tracking-[0.3em]">{usuario.codigo_tarjeta}</p>
-        <p className="text-sm text-neutral-500">Código por si el QR no se puede leer</p>
+        <p className="text-sm text-suave">Código por si el QR no se puede leer</p>
       </div>
       <p>
         {usuario.nombre} · {usuario.tipo_persona && TIPO_PERSONA[usuario.tipo_persona]}
         {usuario.preferencial && " · preferencial"}
       </p>
       {!tieneVehiculos && (
-        <p className="text-sm text-amber-600">Registra un vehículo para poder entrar con tu tarjeta (CU-04).</p>
+        <p className="text-sm text-aviso">Registra un vehículo para poder entrar con tu tarjeta (CU-04).</p>
       )}
       <details className="text-left text-sm">
-        <summary className="cursor-pointer text-neutral-500">¿Alguien copió tu QR?</summary>
+        <summary className="cursor-pointer text-suave">¿Alguien copió tu QR?</summary>
         <div className="mt-2 space-y-2">
-          <p className="text-neutral-500">Genera una tarjeta nueva: el QR y el código anteriores dejan de funcionar.</p>
+          <p className="text-suave">Genera una tarjeta nueva: el QR y el código anteriores dejan de funcionar.</p>
           <BotonFila accion={regenerarTarjeta} texto="Regenerar tarjeta" peligro />
         </div>
       </details>
@@ -64,7 +64,7 @@ async function Contenido({ usuario }: { usuario: usuarios }) {
           <details key={v.id} className={tarjeta}>
             <summary className="cursor-pointer">
               <span className="font-semibold tracking-wide">{v.placa}</span>
-              <span className="text-sm text-neutral-500">
+              <span className="text-sm text-suave">
                 {" · "}
                 {TAMANO[v.tamano]}
                 {v.pais && ` · ${v.pais}`}

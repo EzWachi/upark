@@ -18,19 +18,19 @@ export function FormularioPersona({
 }) {
   const { resultado, enviar, pendiente, valor } = useFormulario(accion);
   return (
-    <form action={enviar} className="space-y-3">
+    <form action={enviar} className="space-y-4">
       <label className="block">
-        <span className="text-sm">Correo</span>
+        <span className="etiqueta mb-0">Correo</span>
         <input name="correo" type="email" required defaultValue={valor("correo")} className={estiloInput} />
       </label>
       <label className="block">
-        <span className="text-sm">Nombre completo{conRol && " (solo si la persona no tiene cuenta)"}</span>
+        <span className="etiqueta mb-0">Nombre completo{conRol && " (solo si la persona no tiene cuenta)"}</span>
         <input name="nombre" required={!conRol} defaultValue={valor("nombre")} className={estiloInput} />
       </label>
       {conIdentificacion && (
         <div className="grid grid-cols-2 gap-3">
           <label className="block">
-            <span className="text-sm">Identificación</span>
+            <span className="etiqueta mb-0">Identificación</span>
             <select name="tipo_identificacion" defaultValue={valor("tipo_identificacion", "cedula")} className={estiloInput}>
               {Object.entries(TIPO_IDENTIFICACION).map(([v, t]) => (
                 <option key={v} value={v}>
@@ -40,14 +40,14 @@ export function FormularioPersona({
             </select>
           </label>
           <label className="block">
-            <span className="text-sm">Número</span>
+            <span className="etiqueta mb-0">Número</span>
             <input name="identificacion" required defaultValue={valor("identificacion")} className={estiloInput} />
           </label>
         </div>
       )}
       {conRol && (
         <label className="block">
-          <span className="text-sm">Rol</span>
+          <span className="etiqueta mb-0">Rol</span>
           <select name="rol" defaultValue={valor("rol", "admin")} className={estiloInput}>
             <option value="admin">{ROL.admin}</option>
             <option value="super_admin">{ROL.super_admin}</option>
@@ -55,7 +55,7 @@ export function FormularioPersona({
         </label>
       )}
       <Mensaje resultado={resultado} />
-      <button disabled={pendiente} className={estiloBoton}>
+      <button disabled={pendiente} className={`${estiloBoton} w-full`}>
         {pendiente ? "Guardando…" : boton}
       </button>
     </form>

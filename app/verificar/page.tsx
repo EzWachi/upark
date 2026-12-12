@@ -31,12 +31,12 @@ async function Verificacion({ searchParams }: { searchParams: PageProps<"/verifi
 // CU-02, pasos 6 y 7 y 6a.
 export default function Verificar(props: PageProps<"/verificar">) {
   return (
-    <main className="mx-auto w-full max-w-md flex-1 px-4 py-12">
-      <Link href="/login" className="text-sm underline">
+    <main className="tarjeta mx-auto my-auto w-[calc(100%-2rem)] max-w-md px-6 py-8 sm:px-8">
+      <Link href="/login" className="text-sm text-suave hover:text-foreground">
         ← Iniciar sesión
       </Link>
-      <h1 className="mt-4 mb-6 text-2xl font-bold">Confirmar correo</h1>
-      <Suspense fallback={<p className="text-neutral-500">Revisando el enlace…</p>}>
+      <h1 className="mt-4 mb-6 text-2xl font-semibold tracking-tight">Confirmar correo</h1>
+      <Suspense fallback={<p className="text-suave">Revisando el enlace…</p>}>
         <Verificacion searchParams={props.searchParams} />
       </Suspense>
     </main>

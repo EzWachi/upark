@@ -24,7 +24,7 @@ export function FormularioCorreo({ accion, boton }: { accion: Accion; boton: str
   return (
     <form action={enviar} className="space-y-3">
       <label className="block">
-        <span className="text-sm">Correo</span>
+        <span className="etiqueta mb-0">Correo</span>
         <input name="correo" type="email" required autoComplete="email" defaultValue={valor("correo")} className={estiloInput} />
       </label>
       <Mensaje resultado={resultado} />
@@ -41,12 +41,12 @@ export function FormularioContrasena({ accion }: { accion: Accion }) {
   return (
     <form action={enviar} className="space-y-3">
       <label className="block">
-        <span className="text-sm">Contraseña nueva</span>
+        <span className="etiqueta mb-0">Contraseña nueva</span>
         <input name="password" type="password" required minLength={8} autoComplete="new-password" className={estiloInput} />
-        <span className="text-xs text-neutral-500">Al menos 8 caracteres, con una letra y un número.</span>
+        <span className="text-xs text-suave">Al menos 8 caracteres, con una letra y un número.</span>
       </label>
       <label className="block">
-        <span className="text-sm">Repite la contraseña</span>
+        <span className="etiqueta mb-0">Repite la contraseña</span>
         <input name="confirmacion" type="password" required minLength={8} autoComplete="new-password" className={estiloInput} />
       </label>
       <Mensaje resultado={resultado} />

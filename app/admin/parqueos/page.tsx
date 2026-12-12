@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Area } from "@/components/area";
+import { Icono } from "@/components/iconos";
 import { db } from "@/lib/db";
 import { totalCupos } from "@/lib/reglas/zonas";
 import { crearParqueo } from "./actions";
@@ -11,42 +12,66 @@ async function Lista() {
     include: { zonas: { where: { activa: true } } },
   });
 
-  if (parqueos.length === 0) return <p className="text-neutral-500">Todavía no hay parqueos.</p>;
+  if (parqueos.length === 0)
+    return (
+      <div className="tarjeta grid place-items-center px-6 py-14 text-center">
+        <Icono nombre="parqueos" className="size-6 text-tenue" />
+        <p className="mt-3 font-medium">Todavía no hay parqueos</p>
+        <p className="mt-1 max-w-sm text-sm text-suave">Crea uno y después agrégale zonas con sus cupos.</p>
+      </div>
+    );
 
   return (
-    <ul className="divide-y divide-neutral-200 rounded-lg border border-neutral-200 dark:divide-neutral-800 dark:border-neutral-800">
-      {parqueos.map((p) => (
-        <li key={p.id}>
-          <Link href={`/admin/parqueos/${p.id}`} className="flex items-center justify-between gap-4 p-4 hover:bg-neutral-50 dark:hover:bg-neutral-900">
-            <span>
-              <span className="font-medium">{p.nombre}</span>
-              <span className="block text-sm text-neutral-500">
-                {p.zonas.length} {p.zonas.length === 1 ? "zona" : "zonas"} ·{" "}
-                {p.zonas.reduce((acc, z) => acc + totalCupos(z), 0)} cupos
-              </span>
-            </span>
-            <span className={p.activo ? "text-sm text-green-700 dark:text-green-500" : "text-sm text-neutral-500"}>
-              {p.activo ? "Activo" : "Inactivo"}
-            </span>
-          </Link>
-        </li>
-      ))}
-    </ul>
+    <div className="tarjeta overflow-x-auto">
+      <table className="tabla">
+        <thead>
+          <tr>
+            <th>Parqueo</th>
+            <th className="text-right">Zonas</th>
+            <th className="text-right">Cupos</th>
+            <th>Estado</th>
+            <th />
+          </tr>
+        </thead>
+        <tbody>
+          {parqueos.map((p) => (
+            <tr key={p.id} className="relative">
+              <td>
+                <Link href={`/admin/parqueos/${p.id}`} className="font-medium after:absolute after:inset-0 hover:underline">
+                  {p.nombre}
+                </Link>
+                {p.descripcion && <p className="max-w-md truncate text-xs text-suave">{p.descripcion}</p>}
+              </td>
+              <td className="num text-right">{p.zonas.length}</td>
+              <td className="num text-right">{p.zonas.reduce((acc, z) => acc + totalCupos(z), 0)}</td>
+              <td>
+                <span className={`insignia ${p.activo ? "insignia-ok" : ""}`}>{p.activo ? "Activo" : "Inactivo"}</span>
+              </td>
+              <td className="w-8 text-tenue">
+                <Icono nombre="flecha" className="size-4" />
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
 
 // CU-30: lista y alta de parqueos.
 export default function Parqueos() {
   return (
-    <Area titulo="Parqueos" roles={["super_admin"]}>
+    <Area titulo="Parqueos y zonas" descripcion="Cada parqueo se divide en zonas con cupos por tamaño de vehículo." roles={["super_admin"]}>
       {() => (
-        <div className="space-y-8">
-          <Lista />
-          <section>
-            <h2 className="mb-3 text-lg font-semibold">Agregar parqueo</h2>
+        <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-6 xl:grid-cols-[minmax(0,1fr)_22rem]">
+          <section aria-labelledby="titulo-agregar" className="tarjeta p-5 xl:sticky xl:top-8 xl:order-last">
+            <h2 id="titulo-agregar" className="font-semibold">
+              Agregar parqueo
+            </h2>
+            <p className="mt-1 mb-4 text-sm text-suave">El parqueo queda inactivo hasta que tenga al menos una zona.</p>
             <FormularioParqueo accion={crearParqueo} boton="Crear parqueo" />
-            <p className="mt-2 text-sm text-neutral-500">El parqueo queda inactivo hasta que tenga al menos una zona.</p>
           </section>
+          <Lista />
         </div>
       )}
     </Area>

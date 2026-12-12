@@ -1,3 +1,4 @@
+import { Marca } from "@/components/iconos";
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { db } from "@/lib/db";
@@ -31,12 +32,12 @@ async function Invitacion({ params }: { params: Promise<{ token: string }> }) {
 
   return (
     <div className="space-y-6">
-      <section className="rounded-lg border border-neutral-200 p-4 dark:border-neutral-800">
+      <section className="tarjeta p-5">
         <p className="text-lg font-semibold">{inv.motivo}</p>
-        <p className="text-neutral-500">
+        <p className="text-suave">
           {fechaHoraTexto(inv.inicio_at)} a {horaTexto(inv.fin_at)}
         </p>
-        <p className="text-neutral-500">
+        <p className="text-suave">
           {inv.zona.parqueo.nombre} · {inv.zona.nombre}
         </p>
       </section>
@@ -47,7 +48,7 @@ async function Invitacion({ params }: { params: Promise<{ token: string }> }) {
           correo={inv.correo_invitado ?? ""}
         />
       ) : (
-        <p role="alert" className="text-red-600">
+        <p role="alert" className="text-peligro">
           {NO_DISPONIBLE[estado]} Si necesitas ayuda, contacta a quien te invitó.
         </p>
       )}
@@ -59,8 +60,9 @@ async function Invitacion({ params }: { params: Promise<{ token: string }> }) {
 export default function PaginaInvitacion({ params }: PageProps<"/invitacion/[token]">) {
   return (
     <main className="mx-auto w-full max-w-md flex-1 px-4 py-12">
-      <h1 className="mb-6 text-2xl font-bold">Reserva tu espacio en ULACIT</h1>
-      <Suspense fallback={<p className="text-neutral-500">Cargando invitación…</p>}>
+      <Marca className="mb-8" />
+      <h1 className="mb-6 text-2xl font-semibold tracking-tight">Reserva tu espacio en ULACIT</h1>
+      <Suspense fallback={<p className="text-suave">Cargando invitación…</p>}>
         <Invitacion params={params} />
       </Suspense>
     </main>
