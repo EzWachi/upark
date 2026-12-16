@@ -1,8 +1,24 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light dark;
+
+  /* Neutros piedra, de la misma familia cálida que el mapa. */
+  --background: #f8f6f2;
+  --foreground: #1c1917;
+  --superficie: #ffffff;
+  --panel: #f1ede6;
+  --borde: #e5dfd5;
+  --borde-fuerte: #d3cbbd;
+  --texto-suave: #6b6358;
+  --texto-tenue: #8a8276;
+
+  /* Morado ULACIT: único acento (acciones principales, selección, foco). */
+  --marca: #5b2d86;
+  --marca-hover: #4b2370;
+  --marca-tinta: #ffffff;
+  --marca-suave: #f1eaf7;
+  --marca-texto: #5b2d86;
 
   /* Semáforo de ocupación (CU-01). -tinta va sobre el relleno, -texto sobre el fondo. */
   --libre: #15803d;
@@ -29,13 +45,41 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-superficie: var(--superficie);
+  --color-panel: var(--panel);
+  --color-borde: var(--borde);
+  --color-borde-fuerte: var(--borde-fuerte);
+  --color-suave: var(--texto-suave);
+  --color-tenue: var(--texto-tenue);
+  --color-marca: var(--marca);
+  --color-marca-hover: var(--marca-hover);
+  --color-marca-tinta: var(--marca-tinta);
+  --color-marca-suave: var(--marca-suave);
+  --color-marca-texto: var(--marca-texto);
+  --color-libre: var(--libre-texto);
+  --color-aviso: var(--llenandose-texto);
+  --color-peligro: var(--lleno-texto);
   --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --ease-salida: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #12110f;
+    --foreground: #ede9e3;
+    --superficie: #1b1917;
+    --panel: #171513;
+    --borde: #2e2a26;
+    --borde-fuerte: #403b35;
+    --texto-suave: #a59c90;
+    --texto-tenue: #857d72;
+
+    --marca: #a685d6;
+    --marca-hover: #b99ce2;
+    --marca-tinta: #1a0f26;
+    --marca-suave: #2a2135;
+    --marca-texto: #c3a9ea;
 
     --libre: #22c55e;
     --libre-tinta: #052e16;
@@ -62,10 +106,267 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans), system-ui, sans-serif;
+  accent-color: var(--marca);
+  caret-color: var(--marca);
+  scrollbar-color: var(--borde-fuerte) transparent;
 }
 
 ::selection {
   background: color-mix(in srgb, var(--mapa-ulacit) 25%, transparent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--marca);
+  outline-offset: 2px;
+}
+
+a {
+  text-underline-offset: 3px;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+/* Vocabulario común de controles. Lo usan todas las áreas. */
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    height: 2.25rem;
+    padding-inline: 0.875rem;
+    border-radius: 0.5rem;
+    border: 1px solid transparent;
+    font-size: 0.875rem;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease,
+      color 150ms ease,
+      transform 120ms var(--ease-salida);
+  }
+  .btn:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+  .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .btn-sm {
+    height: 2rem;
+    padding-inline: 0.625rem;
+    font-size: 0.8125rem;
+  }
+  .btn-primario {
+    background: var(--marca);
+    color: var(--marca-tinta);
+    box-shadow: 0 1px 2px color-mix(in srgb, var(--marca) 30%, transparent);
+  }
+  .btn-primario:hover:not(:disabled) {
+    background: var(--marca-hover);
+  }
+  .btn-secundario {
+    background: var(--superficie);
+    border-color: var(--borde-fuerte);
+    color: var(--foreground);
+  }
+  .btn-secundario:hover:not(:disabled) {
+    background: var(--panel);
+  }
+  .btn-peligro {
+    background: var(--superficie);
+    border-color: var(--borde-fuerte);
+    color: var(--lleno-texto);
+  }
+  .btn-peligro:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--lleno) 8%, var(--superficie));
+    border-color: color-mix(in srgb, var(--lleno) 40%, var(--borde));
+  }
+
+  .campo {
+    display: block;
+    width: 100%;
+    height: 2.5rem;
+    padding-inline: 0.75rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--borde-fuerte);
+    background: var(--superficie);
+    color: var(--foreground);
+    font-size: 0.875rem;
+    transition:
+      border-color 150ms ease,
+      box-shadow 150ms ease;
+  }
+  .campo-sm {
+    height: 2rem;
+    padding-inline: 0.5rem;
+    font-size: 0.8125rem;
+  }
+  .campo::placeholder {
+    color: var(--texto-tenue);
+  }
+  .campo:focus {
+    outline: none;
+    border-color: var(--marca);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--marca) 18%, transparent);
+  }
+  .etiqueta {
+    display: block;
+    margin-bottom: 0.375rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+  }
+
+  .tarjeta {
+    border-radius: 0.75rem;
+    border: 1px solid var(--borde);
+    background: var(--superficie);
+    box-shadow: 0 1px 2px rgb(60 45 25 / 0.05);
+  }
+
+  /* Estado con punto de color: Activo, Vigente, Pendiente… */
+  .insignia {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    height: 1.375rem;
+    padding-inline: 0.5rem;
+    border-radius: 0.375rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    white-space: nowrap;
+    color: var(--texto-suave);
+    background: var(--panel);
+  }
+  .insignia::before {
+    content: "";
+    width: 0.375rem;
+    height: 0.375rem;
+    border-radius: 9999px;
+    background: currentColor;
+  }
+  .insignia-ok {
+    color: var(--libre-texto);
+    background: color-mix(in srgb, var(--libre) 11%, transparent);
+  }
+  .insignia-aviso {
+    color: var(--llenandose-texto);
+    background: color-mix(in srgb, var(--llenandose) 16%, transparent);
+  }
+  .insignia-peligro {
+    color: var(--lleno-texto);
+    background: color-mix(in srgb, var(--lleno) 10%, transparent);
+  }
+  .insignia-marca {
+    color: var(--marca-texto);
+    background: var(--marca-suave);
+  }
+
+  /* Placa de vehículo: es un dato, por eso va en mono. */
+  .placa {
+    display: inline-block;
+    padding: 0.0625rem 0.375rem;
+    border-radius: 0.25rem;
+    border: 1px solid var(--borde-fuerte);
+    background: var(--superficie);
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+  }
+
+  .tabla {
+    width: 100%;
+    font-size: 0.875rem;
+    border-collapse: collapse;
+  }
+  .tabla th {
+    padding: 0.625rem 1rem;
+    text-align: left;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--texto-suave);
+    background: var(--panel);
+    border-bottom: 1px solid var(--borde);
+  }
+  .tabla td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--borde);
+    vertical-align: middle;
+  }
+  .tabla tr:last-child td {
+    border-bottom: 0;
+  }
+  .tabla tbody tr {
+    transition: background-color 120ms ease;
+  }
+  .tabla tbody tr:hover {
+    background: color-mix(in srgb, var(--panel) 55%, transparent);
+  }
+
+  /* Opción tipo chip: un checkbox o radio nativo dentro de un label. */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 2.25rem;
+    padding-inline: 0.75rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--borde-fuerte);
+    background: var(--superficie);
+    font-size: 0.875rem;
+    cursor: pointer;
+    user-select: none;
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease,
+      color 150ms ease;
+  }
+  .chip:has(input:checked) {
+    border-color: var(--marca);
+    background: var(--marca-suave);
+    color: var(--marca-texto);
+  }
+  .chip:has(input:focus-visible) {
+    outline: 2px solid var(--marca);
+    outline-offset: 2px;
+  }
+
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .entrar {
+    animation: entrar 220ms var(--ease-salida);
+  }
+}
+
+@keyframes entrar {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .entrar {
+    animation-name: aparecer;
+  }
+  .btn:active:not(:disabled) {
+    transform: none;
+  }
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+  }
 }
 
 /* Cada parqueo del mapa es un enlace a su fila en la lista. */

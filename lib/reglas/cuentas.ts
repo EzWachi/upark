@@ -15,8 +15,9 @@ export function dominiosInstitucionales(): string[] {
     .filter(Boolean);
 }
 
-/** Acepta el dominio exacto o un subdominio (alumnos.ulacit.ed.cr). */
+/** Acepta el dominio exacto o un subdominio (alumnos.ulacit.ed.cr). Sin dominios configurados acepta cualquiera (pruebas). */
 export function esCorreoInstitucional(correo: string, dominios: string[]): boolean {
+  if (dominios.length === 0) return true;
   const dominio = normalizarCorreo(correo).split("@")[1] ?? "";
   return dominios.some((d) => dominio === d || dominio.endsWith(`.${d}`));
 }

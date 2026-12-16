@@ -43,17 +43,17 @@ export function Dentro({ vehiculos, zonas }: { vehiculos: VehiculoDentro[]; zona
       </div>
 
       {visibles.length === 0 ? (
-        <p className="text-neutral-500">{vehiculos.length === 0 ? "No hay vehículos dentro." : "Ninguno coincide."}</p>
+        <p className="text-suave">{vehiculos.length === 0 ? "No hay vehículos dentro." : "Ninguno coincide."}</p>
       ) : (
-        <ul className="divide-y divide-neutral-200 rounded-lg border border-neutral-200 dark:divide-neutral-800 dark:border-neutral-800">
+        <ul className="tarjeta divide-y divide-borde">
           {visibles.map((v) => (
             <li key={v.id} className="flex flex-wrap items-start justify-between gap-3 p-3">
               <div>
                 <p className="font-semibold tracking-wide">{v.placa}</p>
-                <p className="text-sm text-neutral-500">
+                <p className="text-sm text-suave">
                   {v.nombre} · {v.tipo} · {v.zona} · {v.hora}
                 </p>
-                {v.avisos.length > 0 && <p className="text-xs text-amber-600">{v.avisos.join(" · ")}</p>}
+                {v.avisos.length > 0 && <p className="text-xs text-aviso">{v.avisos.join(" · ")}</p>}
               </div>
               <div className="flex flex-wrap items-start gap-2">
                 <BotonFila accion={registrarSalida.bind(null, v.id)} texto="Salida" />

@@ -70,10 +70,10 @@ export function EntradaTarjeta({ zonas }: { zonas: ZonaConCupos[] }) {
         }}
       >
         <label className="block">
-          <span className="text-sm">o digita el código</span>
+          <span className="etiqueta mb-0">o digita el código</span>
           <input name="codigo" required maxLength={8} autoComplete="off" className={`${estiloInput} w-40 uppercase tracking-widest`} />
         </label>
-        <button disabled={buscando} className="rounded border border-neutral-300 px-4 py-2 text-sm disabled:opacity-50 dark:border-neutral-700">
+        <button disabled={buscando} className="btn btn-secundario h-10">
           {buscando ? "Buscando…" : "Buscar"}
         </button>
       </form>
@@ -110,14 +110,14 @@ function VehiculoYZona({
     <form method="post" onSubmit={alEnviar} className="space-y-4">
       <div>
         <p className="text-lg font-semibold">{miembro.nombre}</p>
-        <p className="text-sm text-neutral-500">
+        <p className="text-sm text-suave">
           {TIPO_PERSONA[miembro.tipoPersona as tipo_persona]}
           {miembro.preferencial && " · preferencial"}
         </p>
       </div>
 
       <fieldset className="space-y-1">
-        <legend className="text-sm">¿Con qué vehículo llegó?</legend>
+        <legend className="etiqueta">¿Con qué vehículo llegó?</legend>
         {miembro.vehiculos.map((v) => (
           <label key={v.placa} className="flex items-center gap-2 text-sm">
             <input type="radio" name="placa" value={v.placa} checked={placa === v.placa} onChange={() => setPlaca(v.placa)} />
@@ -125,11 +125,11 @@ function VehiculoYZona({
             {v.descripcion && ` · ${v.descripcion}`}
           </label>
         ))}
-        <p className="text-xs text-neutral-500">Si llegó en otro vehículo, cancela y usa la entrada manual (RN-14).</p>
+        <p className="text-xs text-suave">Si llegó en otro vehículo, cancela y usa la entrada manual (RN-14).</p>
       </fieldset>
 
       <label className="block">
-        <span className="text-sm">Zona</span>
+        <span className="etiqueta mb-0">Zona</span>
         <select key={placa} name="zona_id" defaultValue={sugerida ?? opciones[0]?.id} className={estiloInput}>
           {opciones.map((o) => (
             <option key={o.id} value={o.id}>
@@ -139,7 +139,7 @@ function VehiculoYZona({
           ))}
         </select>
         {!sugerida && (
-          <span className="text-sm text-amber-600">No hay zona con cupo para esta persona. Si la dejas pasar, quedará en sobrecupo.</span>
+          <span className="text-sm text-aviso">No hay zona con cupo para esta persona. Si la dejas pasar, quedará en sobrecupo.</span>
         )}
       </label>
 
@@ -175,26 +175,26 @@ function ConfirmarReserva({
   return (
     <form method="post" onSubmit={alEnviar} className="space-y-4">
       <div>
-        <p className="text-sm font-medium text-green-700 dark:text-green-500">Reserva válida</p>
+        <p className="text-sm font-medium text-libre">Reserva válida</p>
         <p className="text-lg font-semibold">{reserva.nombre}</p>
-        <p className="text-sm text-neutral-500">
+        <p className="text-sm text-suave">
           {reserva.identificacion} · {reserva.motivo} · {reserva.franja}
         </p>
-        <p className="text-sm text-neutral-500">
+        <p className="text-sm text-suave">
           Zona reservada: <span className="font-medium">{reserva.zona}</span>
         </p>
         {reserva.preferencial && (
-          <p className="text-sm text-amber-600">Indicó que requiere espacio preferencial: verifícalo al llegar.</p>
+          <p className="text-sm text-aviso">Indicó que requiere espacio preferencial: verifícalo al llegar.</p>
         )}
       </div>
 
       <div className="grid grid-cols-2 gap-3">
         <label className="block">
-          <span className="text-sm">Placa (confirma que coincida)</span>
+          <span className="etiqueta mb-0">Placa (confirma que coincida)</span>
           <input name="placa" required defaultValue={reserva.placa} className={`${estiloInput} uppercase tracking-wide`} />
         </label>
         <label className="block">
-          <span className="text-sm">Tamaño</span>
+          <span className="etiqueta mb-0">Tamaño</span>
           <select name="tamano" defaultValue={reserva.tamano} className={estiloInput}>
             {reserva.permitidos.map((t) => (
               <option key={t} value={t}>
@@ -204,7 +204,7 @@ function ConfirmarReserva({
           </select>
         </label>
       </div>
-      <p className="text-xs text-neutral-500">
+      <p className="text-xs text-suave">
         Si llegó en otro vehículo del mismo tamaño o menor, corrige la placa; el cambio queda registrado.
       </p>
 

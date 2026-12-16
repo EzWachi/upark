@@ -3,6 +3,7 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { disponibilidadParqueos } from "@/lib/consultas/disponibilidad";
 import { libresParaPublico, nivelOcupacion, TAMANOS } from "@/lib/reglas/disponibilidad";
+import { Marca } from "@/components/iconos";
 import { RefrescoAutomatico } from "./refresco-automatico";
 import { CODIGOS, COLOR, MapaParqueos, type Codigo, type EstadoMapa } from "./mapa-parqueos";
 
@@ -42,13 +43,13 @@ async function Parqueos() {
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:items-start lg:gap-10">
       <section aria-labelledby="titulo-mapa" className="lg:sticky lg:top-6">
         <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-          <h2 id="titulo-mapa" className="text-sm font-semibold text-neutral-600 dark:text-neutral-400">
+          <h2 id="titulo-mapa" className="text-sm font-semibold text-suave">
             Mapa del campus
           </h2>
-          <p className="text-sm text-neutral-500">Actualizado {ahora.toLocaleTimeString("es-CR", HORA)}</p>
+          <p className="text-sm text-suave">Actualizado {ahora.toLocaleTimeString("es-CR", HORA)}</p>
         </div>
         <MapaParqueos estados={estados} />
-        <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm text-neutral-600 dark:text-neutral-400" aria-label="Leyenda">
+        <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm text-suave" aria-label="Leyenda">
           {(["libre", "llenandose", "lleno"] as const).map((n) => (
             <li key={n} className="flex items-center gap-2">
               <span className="size-3 rounded-full" style={{ background: COLOR[n].relleno }} aria-hidden />
@@ -60,28 +61,28 @@ async function Parqueos() {
 
       <section aria-labelledby="titulo-lista">
         <div className="mb-3 flex items-baseline justify-between gap-4">
-          <h2 id="titulo-lista" className="text-sm font-semibold text-neutral-600 dark:text-neutral-400">
+          <h2 id="titulo-lista" className="text-sm font-semibold text-suave">
             Parqueos
           </h2>
-          <p className="text-sm text-neutral-500">
-            <span className="font-semibold tabular-nums text-neutral-900 dark:text-neutral-100">{libresTotales}</span> libres
+          <p className="text-sm text-suave">
+            <span className="font-semibold tabular-nums text-foreground">{libresTotales}</span> libres
             en total
           </p>
         </div>
 
         {parqueos.length === 0 ? (
-          <p className="rounded-xl border border-dashed border-neutral-300 p-6 text-neutral-500 dark:border-neutral-700">
+          <p className="rounded-xl border border-dashed border-borde-fuerte p-6 text-suave">
             Todavía no hay parqueos activos. Cuando la administración active uno, su disponibilidad aparece acá.
           </p>
         ) : (
-          <ul className="divide-y divide-neutral-200 overflow-hidden rounded-2xl border border-neutral-200 dark:divide-neutral-800 dark:border-neutral-800">
+          <ul className="tarjeta divide-y divide-borde overflow-hidden rounded-2xl">
             {parqueos.map((p) => {
               const color = COLOR[p.nivel];
               // El chip ya dice "P1": si el nombre es solo el código, el título es la ubicación.
               const titulo = p.codigo === p.nombre && p.descripcion ? p.descripcion : p.nombre;
               const ocupacion = p.capacidad > 0 ? Math.round(((p.capacidad - p.libres) / p.capacidad) * 100) : 100;
               return (
-                <li key={p.id} id={p.codigo?.toLowerCase()} className="scroll-mt-6 p-4 target:bg-neutral-50 dark:target:bg-neutral-900">
+                <li key={p.id} id={p.codigo?.toLowerCase()} className="scroll-mt-6 p-4 target:bg-marca-suave">
                   <div className="flex items-center gap-3">
                     <span
                       className="grid size-11 shrink-0 place-items-center rounded-xl text-sm font-bold"
@@ -98,12 +99,12 @@ async function Parqueos() {
                     </div>
                     <p className="text-right leading-none">
                       <span className="block text-3xl font-bold tabular-nums tracking-tight">{p.libres}</span>
-                      <span className="text-xs text-neutral-500">de {p.capacidad} libres</span>
+                      <span className="text-xs text-suave">de {p.capacidad} libres</span>
                     </p>
                   </div>
 
                   <div
-                    className="mt-3 h-2 overflow-hidden rounded-full bg-neutral-100 dark:bg-neutral-800"
+                    className="mt-3 h-2 overflow-hidden rounded-full bg-panel"
                     role="meter"
                     aria-label={`Ocupación de ${p.nombre}`}
                     aria-valuemin={0}
@@ -112,13 +113,13 @@ async function Parqueos() {
                   >
                     <div className="h-full rounded-full" style={{ width: `${ocupacion}%`, background: color.relleno }} />
                   </div>
-                  <p className="mt-2 text-sm text-neutral-500">
+                  <p className="mt-2 text-sm text-suave">
                     {ocupacion} % ocupado · Fila: {p.fila}
                     {p.fila_actualizada_at && ` (${p.fila_actualizada_at.toLocaleTimeString("es-CR", HORA)})`}
                   </p>
 
                   <details className="group mt-2">
-                    <summary className="cursor-pointer text-sm font-medium text-neutral-700 underline-offset-4 hover:underline dark:text-neutral-300">
+                    <summary className="cursor-pointer text-sm font-medium text-marca-texto underline-offset-4 hover:underline">
                       Ver zonas
                     </summary>
                     <ul className="mt-2 space-y-2 text-sm">
@@ -134,15 +135,15 @@ async function Parqueos() {
                                   aria-hidden
                                 />
                                 {z.nombre}
-                                {z.preferencial && <span className="font-normal text-neutral-500">· preferencial</span>}
+                                {z.preferencial && <span className="font-normal text-suave">· preferencial</span>}
                               </span>
-                              <span className="block pl-4 text-neutral-500">
+                              <span className="block pl-4 text-suave">
                                 {TAMANOS.filter((t) => z.porTamano[t] !== 0)
                                   .map((t) => `${NOMBRE_TAMANO[t]}: ${libresParaPublico(z.porTamano[t])}`)
                                   .join(" · ") || "Sin cupos"}
                               </span>
                             </span>
-                            <span className="shrink-0 tabular-nums text-neutral-600 dark:text-neutral-400">
+                            <span className="shrink-0 tabular-nums text-suave">
                               {libres}/{z.capacidad}
                             </span>
                           </li>
@@ -163,8 +164,8 @@ async function Parqueos() {
 function Cargando() {
   return (
     <div className="grid animate-pulse gap-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-10" aria-label="Cargando disponibilidad">
-      <div className="aspect-[860/660] rounded-2xl bg-neutral-100 dark:bg-neutral-900" />
-      <div className="h-96 rounded-2xl bg-neutral-100 dark:bg-neutral-900" />
+      <div className="aspect-[860/660] rounded-2xl bg-panel" />
+      <div className="h-96 rounded-2xl bg-panel" />
     </div>
   );
 }
@@ -173,14 +174,14 @@ export default function Inicio() {
   return (
     <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:py-10">
       <nav className="mb-6 flex items-center justify-between gap-4 sm:mb-8">
-        <span className="text-lg font-bold tracking-tight">UPark</span>
-        <Link href="/login" className="text-sm font-medium underline underline-offset-4">
+        <Marca className="text-lg" />
+        <Link href="/login" className="btn btn-secundario">
           Iniciar sesión
         </Link>
       </nav>
       <header className="mb-6 sm:mb-8">
-        <h1 className="text-2xl font-bold tracking-tight text-balance sm:text-3xl">¿Dónde hay espacio?</h1>
-        <p className="mt-1 text-neutral-600 dark:text-neutral-400">
+        <h1 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">¿Dónde hay espacio?</h1>
+        <p className="mt-1 text-suave">
           Parqueos de ULACIT en este momento. Se actualiza cada 30 segundos.
         </p>
       </header>

@@ -30,17 +30,19 @@ export function FormularioParqueo({
   const texto = (campo: "nombre" | "descripcion") =>
     enviado ? String(enviado.get(campo) ?? "") : (valores?.[campo] ?? "");
   return (
-    <form action={enviar} className="space-y-3">
+    <form action={enviar} className="space-y-4">
       <label className="block">
-        <span className="text-sm">Nombre</span>
-        <input name="nombre" required maxLength={60} defaultValue={texto("nombre")} className={estiloInput} />
+        <span className="etiqueta mb-0">Nombre</span>
+        <input name="nombre" required maxLength={60} defaultValue={texto("nombre")} placeholder="P6" className={estiloInput} />
       </label>
       <label className="block">
-        <span className="text-sm">Descripción o ubicación (opcional)</span>
+        <span className="etiqueta mb-0">
+          Descripción o ubicación <span className="font-normal text-suave">(opcional)</span>
+        </span>
         <input name="descripcion" maxLength={200} defaultValue={texto("descripcion")} className={estiloInput} />
       </label>
       <Mensaje resultado={resultado} />
-      <button disabled={pendiente} className={estiloBoton}>
+      <button disabled={pendiente} className={valores ? estiloBoton : `${estiloBoton} w-full`}>
         {pendiente ? "Guardando…" : boton}
       </button>
     </form>
@@ -71,29 +73,25 @@ export function FormularioZona({ accion, valores }: { accion: Accion; valores?: 
     enviado ? String(enviado.get(`cupos_${tamano}`)) : String(valores?.[`cupos_${tamano}` as keyof ValoresZona] ?? 0);
 
   return (
-    <form action={enviar} className="space-y-3">
-      <label className="block">
-        <span className="text-sm">Nombre de la zona</span>
+    <form action={enviar} className="space-y-5">
+      <label className="block max-w-md">
+        <span className="etiqueta mb-0">Nombre de la zona</span>
         <input
           name="nombre"
           required
           maxLength={60}
+          placeholder="E · Funcionarios"
           defaultValue={enviado ? String(enviado.get("nombre") ?? "") : valores?.nombre}
           className={estiloInput}
         />
       </label>
 
       <fieldset>
-        <legend className="text-sm">Quién puede usarla</legend>
-        <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1">
+        <legend className="etiqueta">Quién puede usarla</legend>
+        <div className="flex flex-wrap gap-2">
           {TIPOS.map(([valor, etiqueta]) => (
-            <label key={valor} className="flex items-center gap-2 text-sm">
-              <input
-                type="checkbox"
-                name="tipos_permitidos"
-                value={valor}
-                defaultChecked={tipoMarcado(valor)}
-              />
+            <label key={valor} className="chip">
+              <input type="checkbox" name="tipos_permitidos" value={valor} defaultChecked={tipoMarcado(valor)} />
               {etiqueta}
             </label>
           ))}
@@ -101,11 +99,11 @@ export function FormularioZona({ accion, valores }: { accion: Accion; valores?: 
       </fieldset>
 
       <fieldset>
-        <legend className="text-sm">Cupos por tamaño</legend>
-        <div className="mt-1 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <legend className="etiqueta">Cupos por tamaño</legend>
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {TAMANOS.map(([valor, etiqueta]) => (
-            <label key={valor} className="block text-sm">
-              {etiqueta}
+            <label key={valor} className="block">
+              <span className="text-xs text-suave">{etiqueta}</span>
               <input
                 name={`cupos_${valor}`}
                 type="number"
@@ -114,29 +112,32 @@ export function FormularioZona({ accion, valores }: { accion: Accion; valores?: 
                 step={1}
                 required
                 defaultValue={cupos(valor)}
-                className={estiloInput}
+                className={`${estiloInput} num mt-1`}
               />
             </label>
           ))}
         </div>
       </fieldset>
 
-      <div className="flex flex-wrap gap-x-6 gap-y-1">
-        <label className="flex items-center gap-2 text-sm">
-          <input type="checkbox" name="preferencial" defaultChecked={marcado("preferencial")} />
-          Preferencial (Ley 7600)
-        </label>
-        <label className="flex items-center gap-2 text-sm">
-          <input type="checkbox" name="reservable" defaultChecked={marcado("reservable")} />
-          Reservable para invitaciones
-        </label>
-        {valores && (
-          <label className="flex items-center gap-2 text-sm">
-            <input type="checkbox" name="activa" defaultChecked={marcado("activa")} />
-            Activa
+      <fieldset>
+        <legend className="etiqueta">Opciones</legend>
+        <div className="flex flex-wrap gap-2">
+          <label className="chip">
+            <input type="checkbox" name="preferencial" defaultChecked={marcado("preferencial")} />
+            Preferencial (Ley 7600)
           </label>
-        )}
-      </div>
+          <label className="chip">
+            <input type="checkbox" name="reservable" defaultChecked={marcado("reservable")} />
+            Reservable para invitaciones
+          </label>
+          {valores && (
+            <label className="chip">
+              <input type="checkbox" name="activa" defaultChecked={marcado("activa")} />
+              Activa
+            </label>
+          )}
+        </div>
+      </fieldset>
 
       <Mensaje resultado={resultado} />
       <button disabled={pendiente} className={estiloBoton}>
@@ -150,11 +151,12 @@ export function FormularioZona({ accion, valores }: { accion: Accion; valores?: 
 export function BotonEstado({ accion, activo }: { accion: Accion; activo: boolean }) {
   const { resultado, enviar, pendiente } = useFormulario(accion);
   return (
-    <form action={enviar} className="space-y-2">
-      <button
-        disabled={pendiente}
-        className="rounded border border-neutral-300 px-4 py-2 text-sm disabled:opacity-50 dark:border-neutral-700"
-      >
+    <form
+      action={enviar}
+      onSubmit={activo ? (e) => !confirm("¿Desactivar el parqueo? Deja de mostrarse en la disponibilidad.") && e.preventDefault() : undefined}
+      className="space-y-2"
+    >
+      <button disabled={pendiente} className={`btn ${activo ? "btn-peligro" : "btn-secundario"}`}>
         {activo ? "Desactivar parqueo" : "Activar parqueo"}
       </button>
       <Mensaje resultado={resultado} />

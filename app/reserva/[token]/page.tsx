@@ -1,3 +1,4 @@
+import { Marca } from "@/components/iconos";
 import { Suspense } from "react";
 import { connection } from "next/server";
 import QRCode from "qrcode";
@@ -25,15 +26,15 @@ async function Reserva({ params }: { params: Promise<{ token: string }> }) {
   const inv = r.invitacion;
   const estado = estadoReserva(r.estado, inv.inicio_at, new Date());
   const detalle = (
-    <section className="space-y-1 rounded-lg border border-neutral-200 p-4 dark:border-neutral-800">
+    <section className="tarjeta space-y-1 p-5">
       <p className="font-semibold">{inv.motivo}</p>
-      <p className="text-neutral-500">
+      <p className="text-suave">
         {fechaHoraTexto(inv.inicio_at)} a {horaTexto(inv.fin_at)}
       </p>
-      <p className="text-neutral-500">
+      <p className="text-suave">
         {inv.zona.parqueo.nombre} · {inv.zona.nombre}
       </p>
-      <p className="text-neutral-500">
+      <p className="text-suave">
         {r.nombre} · <span className="font-semibold tracking-wide">{r.placa}</span> · {TAMANO[r.tamano]}
       </p>
     </section>
@@ -54,10 +55,10 @@ async function Reserva({ params }: { params: Promise<{ token: string }> }) {
       <div className="mx-auto w-full max-w-64 rounded-lg bg-white p-3" dangerouslySetInnerHTML={{ __html: svg }} />
       <div>
         <p className="text-2xl font-bold tracking-[0.3em]">{r.codigo}</p>
-        <p className="text-sm text-neutral-500">Código por si el QR no se puede leer</p>
+        <p className="text-sm text-suave">Código por si el QR no se puede leer</p>
       </div>
       <div className="text-left">{detalle}</div>
-      <p className="text-left text-sm text-neutral-500">
+      <p className="text-left text-sm text-suave">
         Presenta este QR al guarda. Puedes entrar desde 15 minutos antes del inicio; la reserva se libera a las{" "}
         {horaTexto(venceReserva(inv.inicio_at))} si no llegas.
         {r.requiere_preferencial && " El guarda te indicará dónde está el espacio preferencial."}
@@ -70,8 +71,9 @@ async function Reserva({ params }: { params: Promise<{ token: string }> }) {
 export default function PaginaReserva({ params }: PageProps<"/reserva/[token]">) {
   return (
     <main className="mx-auto w-full max-w-md flex-1 px-4 py-12">
-      <h1 className="mb-6 text-2xl font-bold">Tu reserva</h1>
-      <Suspense fallback={<p className="text-neutral-500">Cargando reserva…</p>}>
+      <Marca className="mb-8" />
+      <h1 className="mb-6 text-2xl font-semibold tracking-tight">Tu reserva</h1>
+      <Suspense fallback={<p className="text-suave">Cargando reserva…</p>}>
         <Reserva params={params} />
       </Suspense>
     </main>

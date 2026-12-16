@@ -100,14 +100,14 @@ export function EscanerQR({ onLeer }: { onLeer: (texto: string) => void | Promis
 
   if (errorCamara) {
     return (
-      <p role="alert" className="rounded-lg border border-red-600 p-4 text-sm text-red-600">
+      <p role="alert" className="rounded-lg border border-peligro p-4 text-sm text-peligro">
         {errorCamara}
       </p>
     );
   }
 
   return (
-    <div className="relative overflow-hidden rounded-lg border border-neutral-300 bg-black dark:border-neutral-700">
+    <div className="relative overflow-hidden rounded-lg border border-borde-fuerte bg-black">
       <video ref={videoRef} playsInline muted className="aspect-[3/4] w-full object-cover sm:aspect-video" />
       {/* Marco guía para saber dónde poner el QR. */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 flex items-center justify-center">

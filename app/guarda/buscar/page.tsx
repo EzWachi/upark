@@ -14,7 +14,7 @@ const fechaHora = (d: Date) =>
 async function Resultados({ texto, rol }: { texto: string; rol: string }) {
   // Placas e identificaciones se guardan sin espacios ni guiones y en mayúsculas.
   const q = texto.toUpperCase().replace(/[\s-]/g, "");
-  if (q.length < 2) return <p className="text-neutral-500">Escribe al menos 2 caracteres.</p>;
+  if (q.length < 2) return <p className="text-suave">Escribe al menos 2 caracteres.</p>;
 
   const desde = new Date();
   desde.setDate(desde.getDate() - DIAS_HISTORIAL);
@@ -37,9 +37,9 @@ async function Resultados({ texto, rol }: { texto: string; rol: string }) {
       <section>
         <h2 className="mb-3 font-semibold">Movimientos (últimos {DIAS_HISTORIAL} días)</h2>
         {movimientos.length === 0 ? (
-          <p className="text-neutral-500">Sin resultados.</p>
+          <p className="text-suave">Sin resultados.</p>
         ) : (
-          <ul className="divide-y divide-neutral-200 rounded-lg border border-neutral-200 dark:divide-neutral-800 dark:border-neutral-800">
+          <ul className="tarjeta divide-y divide-borde">
             {movimientos.map((m) => {
               const abierto = !m.salida_at && !m.anulado_at;
               return (
@@ -48,20 +48,20 @@ async function Resultados({ texto, rol }: { texto: string; rol: string }) {
                     <p>
                       <span className="font-semibold tracking-wide">{m.placa}</span> · {m.persona_nombre} ·{" "}
                       {TIPO_PERSONA[m.tipo_persona]}
-                      {abierto && <span className="ml-2 font-medium text-green-700 dark:text-green-500">Dentro</span>}
-                      {m.anulado_at && <span className="ml-2 font-medium text-red-600">Anulado</span>}
+                      {abierto && <span className="ml-2 font-medium text-libre">Dentro</span>}
+                      {m.anulado_at && <span className="ml-2 font-medium text-peligro">Anulado</span>}
                     </p>
-                    <p className="text-neutral-500">
+                    <p className="text-suave">
                       {m.parqueo.nombre} · {m.zona.nombre} · entró {fechaHora(m.entrada_at)} ({m.guarda_entrada.nombre})
                     </p>
                     {m.salida_at && (
-                      <p className="text-neutral-500">
+                      <p className="text-suave">
                         Salió {fechaHora(m.salida_at)}
                         {m.guarda_salida && ` (${m.guarda_salida.nombre})`}
                         {m.parqueo_salida && ` por ${m.parqueo_salida.nombre}`}
                       </p>
                     )}
-                    {m.anulado_at && <p className="text-neutral-500">Motivo: {m.motivo_anulacion}</p>}
+                    {m.anulado_at && <p className="text-suave">Motivo: {m.motivo_anulacion}</p>}
                   </div>
                   {abierto && turno && (
                     <BotonFila

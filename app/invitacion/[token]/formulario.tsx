@@ -13,16 +13,16 @@ export function FormularioReserva({ accion, nombre, correo }: { accion: Accion; 
   return (
     <form method="post" onSubmit={alEnviar} className="space-y-4">
       <label className="block">
-        <span className="text-sm">Nombre completo</span>
+        <span className="etiqueta mb-0">Nombre completo</span>
         <input name="nombre" required defaultValue={nombre} autoComplete="name" className={estiloInput} />
       </label>
       <label className="block">
-        <span className="text-sm">Correo (ahí te llega el QR)</span>
+        <span className="etiqueta mb-0">Correo (ahí te llega el QR)</span>
         <input name="correo" type="email" required defaultValue={correo} autoComplete="email" className={estiloInput} />
       </label>
       <div className="grid grid-cols-2 gap-3">
         <label className="block">
-          <span className="text-sm">Identificación</span>
+          <span className="etiqueta mb-0">Identificación</span>
           <select name="tipo_identificacion" defaultValue="cedula" className={estiloInput}>
             {Object.entries(TIPO_IDENTIFICACION).map(([v, t]) => (
               <option key={v} value={v}>
@@ -32,13 +32,13 @@ export function FormularioReserva({ accion, nombre, correo }: { accion: Accion; 
           </select>
         </label>
         <label className="block">
-          <span className="text-sm">Número</span>
+          <span className="etiqueta mb-0">Número</span>
           <input name="identificacion" required className={estiloInput} />
         </label>
       </div>
 
       <fieldset>
-        <legend className="text-sm">Vehículo</legend>
+        <legend className="etiqueta">Vehículo</legend>
         <input type="hidden" name="origen_placa" value={origen} />
         <div className="mt-1 flex gap-4 text-sm">
           {(["nacional", "extranjera"] as const).map((o) => (
@@ -51,17 +51,17 @@ export function FormularioReserva({ accion, nombre, correo }: { accion: Accion; 
       </fieldset>
       <div className="grid gap-3 sm:grid-cols-3">
         <label className="block">
-          <span className="text-sm">Placa</span>
+          <span className="etiqueta mb-0">Placa</span>
           <input name="placa" required autoCapitalize="characters" className={`${estiloInput} uppercase`} />
         </label>
         {origen === "extranjera" && (
           <label className="block">
-            <span className="text-sm">País</span>
+            <span className="etiqueta mb-0">País</span>
             <input name="pais" required className={estiloInput} />
           </label>
         )}
         <label className="block">
-          <span className="text-sm">Tamaño</span>
+          <span className="etiqueta mb-0">Tamaño</span>
           <select name="tamano" defaultValue="sedan" className={estiloInput}>
             {Object.entries(TAMANO).map(([v, t]) => (
               <option key={v} value={v}>
