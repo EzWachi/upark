@@ -29,6 +29,9 @@ describe("correo institucional (RN-11)", () => {
     expect(esCorreoInstitucional("ana@gmail.com", dominios)).toBe(false);
     expect(esCorreoInstitucional("ana@falsoulacit.ed.cr", dominios)).toBe(false);
   });
+  it("sin dominios configurados acepta cualquier correo", () => {
+    expect(esCorreoInstitucional("ana@gmail.com", [])).toBe(true);
+  });
 });
 
 describe("contraseña", () => {
