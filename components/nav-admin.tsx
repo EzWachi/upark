@@ -14,6 +14,7 @@ export function NavAdmin({ superAdmin, pendientes }: { superAdmin: boolean; pend
     { href: "/admin/miembros", texto: "Miembros", icono: "miembros", cuenta: pendientes },
     { href: "/admin/guardas", texto: "Guardas", icono: "guardas" },
     { href: "/admin/invitaciones", texto: "Invitaciones", icono: "invitaciones" },
+    { href: "/admin/reportes", texto: "Reporte de ocupación", icono: "reporte" },
     { href: "/guarda/buscar", texto: "Buscar vehículo", icono: "buscar" },
   ];
   const configuracion: Enlace[] = [

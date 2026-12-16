@@ -22,6 +22,7 @@ Proyecto del curso **16-0629 Metodologías Ágiles de Desarrollo** (ULACIT, III 
 | [Guarda](docs/casos-de-uso/guarda.md) | CU-11 a CU-18 |
 | [Administración](docs/casos-de-uso/administracion.md) | CU-22, CU-24 a CU-27, CU-30 a CU-32 |
 | [Sistema](docs/casos-de-uso/sistema.md) | CU-36 a CU-38 |
+| [Guía de implementación](docs/guia-implementacion.md) | Instalación, despliegue, respaldos y plan de implantación en ULACIT (piloto, capacitación, contingencia, Ley 8968) |
 | [Reglas de negocio](docs/reglas-de-negocio.md) | Reglas RN-xx, supuestos y pendientes |
 | [Estado del proyecto](docs/estado-del-proyecto.md) | Qué está hecho, qué está en revisión y qué falta |
 | [Bitácora](docs/bitacora/) | Registro cronológico de cada sesión de trabajo |

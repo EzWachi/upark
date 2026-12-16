@@ -17,6 +17,7 @@ const TRAZOS = {
   calendario: "M4 6h16v14H4zM4 10h16M8 3v4m8-4v4",
   zona: "M4 4h16v16H4zM4 12h16M12 4v16",
   correo: "M4 6h16v12H4zM4 7l8 6 8-6",
+  reporte: "M4 20h16M7 16v-5m5 5V7m5 9v-8",
   auto: "M5 16V11l2-5h10l2 5v5M3 16h18v3H3zm4-5h10M7 19v1m10-1v1",
 } as const;
 
