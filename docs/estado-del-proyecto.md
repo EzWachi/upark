@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Registro de lo hecho hasta el 19 de noviembre de 2026 (semana 11 del cuatrimestre) y de lo que falta. Se actualiza al cerrar cada etapa. El detalle tarea por tarea está en el [Project UPark](https://github.com/users/EzWachi/projects/9).
+Registro de lo hecho hasta el 16 de diciembre de 2026 (semana 15 del cuatrimestre) y de lo que falta. Se actualiza al cerrar cada etapa. El detalle tarea por tarea está en el [Project UPark](https://github.com/users/EzWachi/projects/9).
 
 [Volver al README](../README.md) · [Tablero (Project)](https://github.com/users/EzWachi/projects/9) · [Casos de uso](casos-de-uso/README.md) · [Reglas de negocio](reglas-de-negocio.md)
 
@@ -83,6 +83,7 @@ Repositorio privado: [EzWachi/upark](https://github.com/EzWachi/upark). Cada eta
 | CU-32 Gestionar administradores | Hecho |
 | CU-36 Calcular disponibilidad | Hecho |
 | CU-37 Liberar cupos vencidos | Hecho (se calcula con la hora, sin tarea programada) |
+| CU-28 Reporte de ocupación (Should) | Hecho: por zona, entradas, pico, sobrecupos y estadía; tabla por franja horaria (6:00 a 22:00) |
 | CU-38 Enviar correo | Hecho con Resend y reintentos (3a). Falta: avisar al admin cuando falla el correo de una invitación, registrar los envíos en la base (paso 4; hoy solo el log) y los rebotes (3b, necesitan webhook y la app publicada) |
 
 ### Problemas encontrados y corregidos al probar
@@ -103,13 +104,15 @@ Repositorio privado: [EzWachi/upark](https://github.com/EzWachi/upark). Cada eta
 
 ### Calidad
 
-- 75 pruebas (reglas de negocio en `lib/reglas` y el envío de correo en `lib/correo.test.ts`), lint y build en el CI de cada PR.
+- 81 pruebas (reglas de negocio en `lib/reglas` y el envío de correo en `lib/correo.test.ts`), lint y build en el CI de cada PR.
 - Cada etapa se probó en el navegador con cuentas temporales, borradas al final.
 - No hay pruebas automáticas de las acciones contra la base de datos.
 
 ## 5. Pendiente
 
 ### Inmediato
+
+0. **Entrega final (19/12):** desplegar en Vercel, prueba comparativa papel vs UPark y documento. La [guía de implementación](guia-implementacion.md) ya está.
 
 1. **Fusionar [#63](https://github.com/EzWachi/upark/pull/63) (CU-38) y [#64](https://github.com/EzWachi/upark/pull/64) (Next.js 16.4.6)**, y pasar CU-38 a Done en el Project.
 2. **Dominio verificado en Resend.** Sin él, Resend solo entrega al correo dueño de la cuenta y no hay demo con personas reales.
@@ -126,7 +129,7 @@ Repositorio privado: [EzWachi/upark](https://github.com/EzWachi/upark). Cada eta
 - CU-06 y CU-23: solicitar y aprobar la condición preferencial.
 - CU-10: el invitado cancela su reserva.
 - CU-19, CU-20 y CU-21: ajuste manual de ocupación, registro diferido y verificación preferencial en sitio.
-- CU-28 y CU-29: reporte de ocupación y pantalla de auditoría.
+- CU-29: pantalla de auditoría.
 - CU-33: parámetros configurables (tolerancia, ventana, retención).
 - CU-39 y CU-40: cierre de movimientos abiertos a medianoche y borrado de datos personales vencidos.
 - Anular registros de otros días desde administración (CU-18, 1a).
